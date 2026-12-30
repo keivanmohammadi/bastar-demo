@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بَستار | BASTAR — تأمین سریع و مستند تجهیزات اتصالی و باربرداری صنعتی</title>
+  <title>بَستار — تأمین سریع تجهیزات اتصالی و باربرداری صنعتی</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='48' fill='%230C4A60'/%3E%3Cpath transform='translate(28,26) scale(0.78)' fill='%23F06A1A' d='M 46,40 H 138 C 178,40 202,62 202,92 C 202,118 184,138 154,142 L 124,112 C 150,112 164,104 164,91 C 164,78 152,70 134,70 H 82 V 136 L 46,100 Z'/%3E%3Cpath transform='translate(28,26) scale(0.78)' fill='%23FFFFFF' d='M 46,120 L 82,156 V 186 H 140 C 160,186 172,176 172,162 C 172,148 160,139 138,139 H 102 L 131,110 H 142 C 184,110 210,132 210,164 C 210,196 182,218 138,218 H 46 Z'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -31,23 +32,20 @@
 
     :root {
       --navy: #0C4A60;
-      --navy-deep: #072E3D;
-      --navy-mid: #125E79;
+      --navy-deep: #072C3A;
       --orange: #F06A1A;
-      --orange-hover: #D85910;
-      --orange-soft: #FFF2E9;
+      --orange-dark: #D6570D;
       --steel: #5E707D;
-      --canvas: #F4F7F9;
-      --surface: #FFFFFF;
-      --rule: #D3DEE5;
-      --ink: #13222B;
-      --muted: #526573;
+      --ink: #12212B;
+      --muted: #4D606D;
+      --bg: #FFFFFF;
+      --tint: #F4F7F9;
+      --rule: #DCE4EA;
       --ok: #0E7A45;
-      --ok-soft: #E9F7F0;
-      --warn: #B85200;
-      --danger: #B42318;
-      --danger-soft: #FEF3F2;
-      --container: 1200px;
+      --ok-bg: #ECF8F1;
+      --err: #B42318;
+      --err-bg: #FEF3F2;
+      --wrap: 1180px;
     }
 
     * {
@@ -63,114 +61,170 @@
 
     body {
       font-family: 'Vazirmatn', 'SahelLocal', Tahoma, sans-serif;
-      background: var(--canvas);
+      background: var(--bg);
       color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
     }
 
     button, input, select, textarea {
       font-family: inherit;
+      color: inherit;
     }
 
-    bdi, .ltr {
+    bdi {
       direction: ltr;
       unicode-bidi: isolate;
     }
 
-    .num {
-      font-variant-numeric: tabular-nums;
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 2px;
     }
 
     .wrap {
-      max-width: var(--container);
+      max-width: var(--wrap);
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 28px;
     }
 
     /* ================= HEADER ================= */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 90;
+      z-index: 50;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--rule);
     }
 
-    .header-inner {
+    .nav-bar {
+      height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 74px;
-      gap: 20px;
+      gap: 24px;
     }
 
-    .brand-link {
-      display: flex;
+    .brand {
+      display: inline-flex;
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      color: inherit;
+      color: var(--navy);
       flex-shrink: 0;
     }
 
-    .brand-text-fa {
-      font-size: 1.45rem;
+    .brand-name {
+      font-size: 1.4rem;
       font-weight: 900;
-      color: var(--navy);
       line-height: 1;
+      letter-spacing: -0.2px;
     }
 
-    .brand-text-en {
-      direction: ltr;
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: var(--orange);
-      letter-spacing: 3px;
-      margin-top: 4px;
-      display: block;
-    }
-
-    .main-nav {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 28px;
     }
 
-    .main-nav a {
+    .nav-links a {
       text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
       color: var(--ink);
-      transition: color 0.15s;
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
     }
 
-    .main-nav a:hover {
+    .nav-links a:hover {
       color: var(--orange);
     }
 
-    .header-actions {
-      display: flex;
+    .nav-cta {
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      flex-shrink: 0;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      white-space: nowrap;
     }
 
+    .nav-cta:hover {
+      background: var(--navy-deep);
+    }
+
+    .cart-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 99px;
+      background: var(--orange);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 7px 11px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--rule);
+      background: #FFFFFF;
+      padding: 14px 28px 20px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 4px 0;
+    }
+
+    /* ================= BUTTONS ================= */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
+      padding: 12px 24px;
       border-radius: 6px;
-      font-size: 0.88rem;
+      font-size: 0.94rem;
       font-weight: 700;
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
-      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .btn-primary {
@@ -179,611 +233,663 @@
     }
 
     .btn-primary:hover {
-      background: var(--orange-hover);
+      background: var(--orange-dark);
     }
 
-    .btn-navy {
-      background: var(--navy);
-      color: #FFFFFF;
-    }
-
-    .btn-navy:hover {
-      background: var(--navy-deep);
-    }
-
-    .btn-outline {
-      background: #FFFFFF;
+    .btn-secondary {
+      background: transparent;
       color: var(--navy);
       border-color: var(--navy);
     }
 
-    .btn-outline:hover {
-      background: var(--canvas);
+    .btn-secondary:hover {
+      background: var(--tint);
     }
 
-    .btn-ghost-light {
-      background: rgba(255, 255, 255, 0.1);
-      color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.35);
-    }
-
-    .btn-ghost-light:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .rfq-count {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 6px;
-      border-radius: 99px;
-      background: #FFFFFF;
-      color: var(--navy);
-      font-size: 0.76rem;
-      font-weight: 900;
-    }
-
-    /* ================= HERO ================= */
+    /* ================= 1. HERO (OPENING) ================= */
     .hero {
-      background:
-        linear-gradient(125deg, rgba(7, 46, 61, 0.98) 0%, rgba(12, 74, 96, 0.95) 68%, rgba(18, 94, 121, 0.92) 100%);
-      color: #FFFFFF;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 4px solid var(--orange);
+      padding: 72px 0 80px;
+      background: var(--bg);
     }
 
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 40px 40px;
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      position: relative;
+    .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 48px;
-      padding: 64px 0 68px;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 56px;
       align-items: center;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 3.6vw, 2.95rem);
+      font-size: clamp(2.15rem, 4vw, 3.35rem);
       font-weight: 900;
-      line-height: 1.32;
-      margin-bottom: 18px;
-      letter-spacing: -0.3px;
+      line-height: 1.28;
+      letter-spacing: -0.6px;
+      color: var(--navy-deep);
+      max-width: 18ch;
+      margin-bottom: 22px;
     }
 
-    .hero-lead {
-      font-size: 1.03rem;
-      color: #D5E6ED;
+    .hero p {
+      font-size: 1.08rem;
       line-height: 1.85;
-      max-width: 58ch;
-      margin-bottom: 28px;
+      color: var(--muted);
+      max-width: 52ch;
+      margin-bottom: 32px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 34px;
     }
 
-    .hero-proof {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .proof-item strong {
-      display: block;
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: #FFAE7A;
-      margin-bottom: 2px;
-    }
-
-    .proof-item span {
-      font-size: 0.8rem;
-      color: #C4DCE5;
-    }
-
-    /* Live Hero Verification Card */
-    .hero-panel {
-      background: #FFFFFF;
-      color: var(--ink);
-      border-radius: 8px;
-      border-top: 4px solid var(--orange);
-      padding: 24px;
-    }
-
-    .hero-panel-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .hero-panel-head h2 {
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: var(--navy);
-    }
-
-    .hero-panel-head p {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .mini-field {
-      margin-bottom: 12px;
-    }
-
-    .mini-field label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 5px;
-    }
-
-    .mini-field input {
+    .hero-mark-stage {
+      aspect-ratio: 1 / 1;
+      max-width: 390px;
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      font-size: 0.9rem;
-      background: var(--canvas);
-      color: var(--ink);
-    }
-
-    .mini-field input:focus {
-      outline: 2px solid var(--orange);
-      outline-offset: 1px;
-      background: #FFFFFF;
-    }
-
-    .sample-chips {
+      margin-inline-start: auto;
+      background: var(--navy-deep);
+      border-radius: 10px;
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      font-size: 0.74rem;
-      color: var(--muted);
+      flex-direction: column;
       align-items: center;
+      justify-content: center;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .chip-btn {
-      background: var(--canvas);
-      border: 1px solid var(--rule);
+    .hero-mark-stage::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      bottom: 0;
+      width: 100%;
+      height: 6px;
+      background: var(--orange);
+    }
+
+    .hero-mark-caption {
+      margin-top: 24px;
+      color: #CBE0E8;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    /* ================= 2. PROOF BAND ================= */
+    .proof-band {
+      background: var(--tint);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 44px 0;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .proof-item h2 {
+      font-size: 1.02rem;
+      font-weight: 800;
       color: var(--navy);
-      padding: 3px 9px;
-      border-radius: 4px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
+      margin-bottom: 6px;
     }
 
-    .chip-btn:hover {
-      border-color: var(--orange);
-      color: var(--orange);
+    .proof-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
     }
 
-    /* ================= SECTIONS ================= */
+    /* ================= SECTION RHYTHM ================= */
     .section {
-      padding: 68px 0;
+      padding: 88px 0;
     }
 
-    .section-surface {
-      background: #FFFFFF;
+    .section-tint {
+      background: var(--tint);
       border-top: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
     }
 
     .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      margin-bottom: 30px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--rule);
+      max-width: 62ch;
+      margin-bottom: 40px;
     }
 
     .section-head h2 {
-      font-size: 1.7rem;
+      font-size: clamp(1.6rem, 2.6vw, 2.15rem);
       font-weight: 900;
-      color: var(--navy);
-      line-height: 1.3;
+      color: var(--navy-deep);
+      line-height: 1.32;
+      margin-bottom: 10px;
     }
 
     .section-head p {
-      font-size: 0.94rem;
+      font-size: 0.98rem;
       color: var(--muted);
-      max-width: 60ch;
-      margin-top: 6px;
+      line-height: 1.78;
     }
 
-    /* ================= CATALOG ================= */
-    .catalog-controls {
+    /* ================= 3. CATALOG LEDGER ================= */
+    .catalog-toolbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 24px;
+      gap: 16px;
+      margin-bottom: 20px;
     }
 
-    .cat-tabs {
+    .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .cat-tab {
-      padding: 8px 14px;
+    .tab-btn {
+      padding: 8px 15px;
       border-radius: 6px;
       border: 1px solid var(--rule);
       background: #FFFFFF;
       color: var(--ink);
-      font-size: 0.84rem;
-      font-weight: 700;
+      font-size: 0.86rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .cat-tab:hover {
+    .tab-btn:hover {
       border-color: var(--navy);
     }
 
-    .cat-tab.active {
+    .tab-btn.active {
       background: var(--navy);
       color: #FFFFFF;
       border-color: var(--navy);
     }
 
-    .search-input {
+    .search-box {
       min-width: 260px;
       padding: 9px 14px;
-      border: 1px solid var(--rule);
       border-radius: 6px;
+      border: 1px solid var(--rule);
       background: #FFFFFF;
       font-size: 0.88rem;
     }
 
-    .search-input:focus {
-      outline: 2px solid var(--navy);
+    .ledger-wrap {
+      border-top: 2px solid var(--navy);
+      overflow-x: auto;
     }
 
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .prod-card {
-      background: #FFFFFF;
-      border: 1px solid var(--rule);
-      border-top: 3px solid var(--navy);
-      border-radius: 6px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .prod-cat {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--orange);
-      margin-bottom: 4px;
-    }
-
-    .prod-title {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--navy-deep);
-      line-height: 1.45;
-    }
-
-    .prod-code {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .spec-table {
+    table.ledger {
       width: 100%;
       border-collapse: collapse;
+      min-width: 0;
+      font-size: 0.88rem;
+    }
+
+    table.ledger th {
+      text-align: right;
+      padding: 13px 10px;
       font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 1px solid var(--rule);
+      white-space: nowrap;
     }
 
-    .spec-table td {
-      padding: 6px 0;
-      border-bottom: 1px dashed #E1E8ED;
+    table.ledger td {
+      padding: 14px 10px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: middle;
     }
 
-    .spec-table tr:last-child td {
-      border-bottom: none;
+    table.ledger tbody tr:hover {
+      background: var(--tint);
     }
 
-    .spec-table td:first-child {
+    .item-name {
+      font-weight: 800;
+      color: var(--navy-deep);
+      display: block;
+    }
+
+    .item-sub {
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
-    .spec-table td:last-child {
-      text-align: left;
+    .btn-add {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 1px solid var(--navy);
+      border-radius: 5px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .prod-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid #E5ECF0;
+    .btn-add:hover {
+      background: var(--navy);
+      color: #FFFFFF;
     }
 
-    .mtc-badge {
-      font-size: 0.73rem;
-      font-weight: 700;
-      color: var(--ok);
-      background: var(--ok-soft);
-      padding: 4px 8px;
-      border-radius: 4px;
-    }
-
-    /* ================= CALCULATOR ================= */
-    .calc-grid {
+    /* ================= 4. SLING CALCULATOR ================= */
+    .calc-layout {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 28px;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
       align-items: stretch;
     }
 
-    .calc-box {
-      background: var(--canvas);
-      border: 1px solid var(--rule);
-      border-radius: 8px;
-      padding: 26px;
+    .calc-controls {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      justify-content: center;
+      gap: 22px;
     }
 
-    .calc-row-2 {
+    .field-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 16px;
     }
 
-    .calc-field label {
+    .field label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 6px;
+      color: var(--navy-deep);
+      margin-bottom: 8px;
     }
 
-    .calc-field select,
-    .calc-field input[type="number"] {
+    .field input[type="number"],
+    .field select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border: 1px solid var(--rule);
       border-radius: 6px;
       background: #FFFFFF;
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 600;
     }
 
-    .calc-field input[type="range"] {
+    .field input[type="range"] {
       width: 100%;
       accent-color: var(--orange);
       cursor: pointer;
     }
 
-    .calc-result-panel {
+    .range-marks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .calc-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .calc-output {
       background: var(--navy-deep);
       color: #FFFFFF;
-      border-radius: 8px;
-      padding: 26px;
-      border-right: 4px solid var(--orange);
+      border-radius: 10px;
+      padding: 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 24px;
     }
 
-    .sling-svg-wrap {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 6px;
-      padding: 12px;
+    .diagram-stage {
+      height: 165px;
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 170px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-bottom: 16px;
     }
 
-    .calc-metrics {
+    .result-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .metric {
-      background: rgba(255, 255, 255, 0.08);
-      padding: 14px;
-      border-radius: 6px;
-    }
-
-    .metric span {
-      display: block;
-      font-size: 0.76rem;
-      color: #BDD6E0;
-      margin-bottom: 4px;
-    }
-
-    .metric strong {
-      font-size: 1.4rem;
-      font-weight: 900;
-      color: #FFAE7A;
-    }
-
-    .calc-alert {
-      padding: 10px 14px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      line-height: 1.55;
-    }
-
-    .calc-alert.safe {
-      background: rgba(14, 122, 69, 0.25);
-      border: 1px solid #3EC982;
-      color: #D2FCE5;
-    }
-
-    .calc-alert.warn {
-      background: rgba(240, 106, 26, 0.25);
-      border: 1px solid #FF9E5E;
-      color: #FFE4D1;
-    }
-
-    /* ================= INDUSTRIES ================= */
-    .industry-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
     }
 
-    .ind-card {
-      background: #FFFFFF;
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      padding: 26px 24px;
+    .result-cell span {
+      display: block;
+      font-size: 0.82rem;
+      color: #BFD7E1;
+      margin-bottom: 4px;
+    }
+
+    .result-cell strong {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: #FFAD75;
+      line-height: 1.1;
+    }
+
+    .calc-status {
+      font-size: 0.86rem;
+      line-height: 1.65;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      color: #DDF6E8;
+    }
+
+    .calc-status.warn {
+      color: #FFD9BF;
+    }
+
+    /* ================= 5. MTC VERIFICATION ================= */
+    .mtc-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .mtc-form {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      position: relative;
+      gap: 14px;
     }
 
-    .ind-card.anchor {
-      border-top: 4px solid var(--orange);
+    .mtc-input-row {
+      display: flex;
+      gap: 10px;
     }
 
-    .ind-card.primary {
-      border-top: 4px solid var(--navy);
+    .mtc-input-row input {
+      flex: 1;
+      padding: 12px 14px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      direction: ltr;
+      text-align: center;
+      background: #FFFFFF;
     }
 
-    .ind-role {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--steel);
-    }
-
-    .ind-card h3 {
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: var(--navy);
-    }
-
-    .ind-card p {
-      font-size: 0.88rem;
+    .sample-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
-    .ind-list {
-      list-style: none;
-      margin-top: 4px;
-      font-size: 0.84rem;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .sample-btn {
+      background: var(--tint);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
     }
 
-    .ind-list li {
+    .sample-btn:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .mtc-record {
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 24px 28px;
+      background: var(--tint);
+    }
+
+    .mtc-record.valid {
+      background: var(--ok-bg);
+      border-color: #96D4B2;
+    }
+
+    .mtc-record.invalid {
+      background: var(--err-bg);
+      border-color: #F0B4AE;
+      color: var(--err);
+    }
+
+    .mtc-record-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(12, 74, 96, 0.14);
+    }
+
+    .mtc-dl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 24px;
+      font-size: 0.88rem;
+    }
+
+    .mtc-dl dt {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .mtc-dl dd {
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    /* ================= 6. STATEMENT BAND (SCALE CHANGE) ================= */
+    .statement {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 84px 0;
+    }
+
+    .statement-inner {
+      max-width: 780px;
+    }
+
+    .statement h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.4;
+      margin-bottom: 18px;
+    }
+
+    .statement p {
+      font-size: 1.05rem;
+      color: #CEE2EA;
+      max-width: 58ch;
+    }
+
+    /* ================= 7. INDUSTRIES (EDITORIAL ROWS) ================= */
+    .ind-rows {
+      border-top: 1px solid var(--rule);
+    }
+
+    .ind-row {
+      display: grid;
+      grid-template-columns: 0.7fr 1.1fr 1fr;
+      gap: 32px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .ind-row h3 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--navy-deep);
+      line-height: 1.35;
+    }
+
+    .ind-row p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .ind-row ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .ind-row li {
       position: relative;
       padding-right: 16px;
     }
 
-    .ind-list li::before {
+    .ind-row li::before {
       content: "";
       position: absolute;
       right: 0;
-      top: 9px;
+      top: 11px;
       width: 6px;
       height: 6px;
       background: var(--orange);
     }
 
-    /* ================= MTC RESULT BOX ================= */
-    .mtc-result {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      display: none;
+    /* ================= 8. PROCESS & FINAL ACTION ================= */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+      margin-bottom: 48px;
     }
 
-    .mtc-result.show {
-      display: block;
+    .step h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin-bottom: 8px;
     }
 
-    .mtc-result.valid {
-      background: var(--ok-soft);
-      border: 1px solid #8CD5AA;
-      color: #0B4D2B;
+    .step p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.75;
     }
 
-    .mtc-result.invalid {
-      background: var(--danger-soft);
-      border: 1px solid #F3B3AE;
-      color: var(--danger);
+    .cta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 32px 36px;
+      background: #FFFFFF;
+      border: 1px solid var(--rule);
+      border-right: 4px solid var(--orange);
+      border-radius: 8px;
     }
 
-    /* ================= RFQ DRAWER ================= */
-    .drawer-backdrop {
+    .cta-strip h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--navy-deep);
+      margin-bottom: 4px;
+    }
+
+    .cta-strip p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--navy-deep);
+      color: #CBE0E8;
+      padding: 56px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 36px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-grid h4 {
+      color: #FFFFFF;
+      font-size: 0.94rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .footer-grid p,
+    .footer-grid li {
+      font-size: 0.88rem;
+      line-height: 1.95;
+      color: #B7D0DA;
+      list-style: none;
+    }
+
+    .footer-grid a {
+      color: #B7D0DA;
+      text-decoration: none;
+    }
+
+    .footer-grid a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 20px;
+      font-size: 0.8rem;
+      color: #8CAAB6;
+    }
+
+    /* ================= DRAWER ================= */
+    .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(7, 46, 61, 0.55);
-      z-index: 120;
+      background: rgba(7, 44, 58, 0.55);
+      z-index: 80;
       display: none;
       justify-content: flex-start;
     }
 
-    .drawer-backdrop.open {
+    .backdrop.open {
       display: flex;
     }
 
     .drawer {
       width: min(440px, 100vw);
-      background: #FFFFFF;
       height: 100%;
+      background: #FFFFFF;
       display: flex;
       flex-direction: column;
-      border-left: 3px solid var(--orange);
+      border-left: 4px solid var(--orange);
     }
 
     .drawer-head {
-      padding: 18px 22px;
+      padding: 20px 24px;
       background: var(--navy);
       color: #FFFFFF;
       display: flex;
@@ -797,18 +903,18 @@
     }
 
     .close-btn {
-      background: rgba(255,255,255,0.14);
-      border: none;
-      color: #FFFFFF;
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 6px;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 1.2rem;
       cursor: pointer;
-      font-size: 1.1rem;
     }
 
     .drawer-body {
-      padding: 18px 22px;
+      padding: 20px 24px;
       flex: 1;
       overflow-y: auto;
       display: flex;
@@ -816,148 +922,154 @@
       gap: 12px;
     }
 
-    .rfq-item {
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      padding: 12px;
+    .rfq-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      background: var(--canvas);
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: var(--tint);
     }
 
-    .rfq-item strong {
+    .rfq-row strong {
       display: block;
-      font-size: 0.86rem;
-      color: var(--navy);
+      font-size: 0.88rem;
+      color: var(--navy-deep);
     }
 
-    .rfq-item span {
-      font-size: 0.75rem;
+    .rfq-row span {
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
-    .qty-ctrl {
+    .qty {
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .qty-ctrl button {
-      width: 26px;
-      height: 26px;
+    .qty button {
+      width: 28px;
+      height: 28px;
       border: 1px solid var(--rule);
       background: #FFFFFF;
-      border-radius: 4px;
-      cursor: pointer;
+      border-radius: 5px;
       font-weight: 800;
+      cursor: pointer;
     }
 
     .drawer-foot {
-      padding: 16px 22px;
+      padding: 18px 24px;
       border-top: 1px solid var(--rule);
-      background: var(--canvas);
+      background: var(--tint);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 36px 12px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    /* ================= FOOTER ================= */
-    .site-footer {
-      background: var(--navy-deep);
-      color: #D2E3EA;
-      border-top: 4px solid var(--orange);
-      padding: 46px 0 24px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 32px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .footer-grid h4 {
-      color: #FFFFFF;
-      font-size: 0.95rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .footer-grid p,
-    .footer-grid li {
-      font-size: 0.84rem;
-      color: #BDD3DC;
-      line-height: 1.9;
-      list-style: none;
-    }
-
-    .footer-grid a {
-      color: #BDD3DC;
-      text-decoration: none;
-    }
-
-    .footer-grid a:hover {
-      color: #FFAE7A;
-    }
-
-    .footer-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-top: 18px;
-      font-size: 0.78rem;
-      color: #8FAAB6;
+    .drawer-foot input,
+    .drawer-foot textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: #FFFFFF;
+      font-size: 0.88rem;
     }
 
     .toast {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      z-index: 200;
+      z-index: 120;
       background: var(--navy-deep);
       color: #FFFFFF;
       border-right: 4px solid var(--orange);
       padding: 12px 18px;
       border-radius: 6px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      transform: translateY(120px);
       opacity: 0;
-      transition: transform 0.22s ease, opacity 0.22s ease;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
     .toast.show {
-      transform: translateY(0);
       opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
 
     /* ================= RESPONSIVE ================= */
-    @media (max-width: 980px) {
-      .hero-inner,
-      .calc-grid,
-      .product-grid,
-      .industry-grid,
+    @media (max-width: 960px) {
+      .hero-grid,
+      .calc-layout,
+      .mtc-grid,
+      .ind-row,
       .footer-grid {
         grid-template-columns: 1fr;
       }
-      .main-nav {
+
+      .hero-mark-stage {
+        max-width: 100%;
+        aspect-ratio: 16 / 9;
+        padding: 28px;
+      }
+
+      .proof-grid,
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-links {
         display: none;
       }
-      .section-head {
+
+      .mobile-toggle {
+        display: inline-block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 0 20px;
+      }
+
+      .hero {
+        padding: 48px 0 56px;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .proof-grid,
+      .process-grid,
+      .field-pair,
+      .mtc-dl {
+        grid-template-columns: 1fr;
+      }
+
+      .mtc-input-row {
         flex-direction: column;
-        align-items: flex-start;
+      }
+
+      .cta-strip {
+        padding: 24px 20px;
+      }
+
+      table.ledger th:nth-child(3),
+      table.ledger td:nth-child(3),
+      table.ledger th:nth-child(5),
+      table.ledger td:nth-child(5) {
+        display: none;
       }
     }
   </style>
@@ -966,254 +1078,331 @@
 
   <!-- ================= HEADER ================= -->
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a href="#top" class="brand-link" aria-label="صفحه اصلی بَستار">
-        <!-- Final Approved B2 Logo (100/100 svg_audit) -->
-        <svg width="44" height="44" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+    <div class="wrap nav-bar">
+      <a href="#top" class="brand" aria-label="بَستار">
+        <!-- Approved Brand Mark B2 ONLY -->
+        <svg width="40" height="40" viewBox="0 0 256 256" fill="none" aria-hidden="true">
           <path fill="#F06A1A" d="M 46,40 H 138 C 178,40 202,62 202,92 C 202,118 184,138 154,142 L 124,112 C 150,112 164,104 164,91 C 164,78 152,70 134,70 H 82 V 136 L 46,100 Z"/>
           <path fill="#0C4A60" d="M 46,120 L 82,156 V 186 H 140 C 160,186 172,176 172,162 C 172,148 160,139 138,139 H 102 L 131,110 H 142 C 184,110 210,132 210,164 C 210,196 182,218 138,218 H 46 Z"/>
         </svg>
-        <div>
-          <span class="brand-text-fa">بَستار</span>
-          <span class="brand-text-en">BASTAR</span>
-        </div>
+        <span class="brand-name">بَستار</span>
       </a>
 
-      <nav class="main-nav" aria-label="منوی اصلی">
-        <a href="#catalog">کاتالوگ فنی</a>
-        <a href="#calculator">ماشین‌حساب باربرداری</a>
-        <a href="#industries">صنایع هدف</a>
-        <a href="#verify">استعلام اصالت <bdi>MTC</bdi></a>
+      <nav class="nav-links" aria-label="منوی اصلی">
+        <a href="#catalog">کاتالوگ</a>
+        <a href="#calculator">محاسبه بار</a>
+        <a href="#verify">بررسی گواهی</a>
+        <a href="#industries">صنایع</a>
+        <a href="#process">روند همکاری</a>
       </nav>
 
-      <div class="header-actions">
-        <button class="btn btn-navy" id="openRfqBtn" type="button">
-          سبد استعلام قیمت
-          <span class="rfq-count num" id="rfqCount">0</span>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button type="button" class="nav-cta" id="openCartBtn">
+          <span>سبد استعلام</span>
+          <span class="cart-num" id="cartCount">۰</span>
+        </button>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileMenu">
+          منو
         </button>
       </div>
     </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="منوی موبایل">
+      <a href="#catalog">کاتالوگ</a>
+      <a href="#calculator">محاسبه بار</a>
+      <a href="#verify">بررسی گواهی</a>
+      <a href="#industries">صنایع</a>
+      <a href="#process">روند همکاری</a>
+    </nav>
   </header>
 
-  <!-- ================= HERO ================= -->
+  <!-- ================= 1. HERO (OPENING) ================= -->
   <section class="hero" id="top">
-    <div class="wrap hero-inner">
+    <div class="wrap hero-grid">
       <div>
-        <h1>تأمین سریع و مستند تجهیزات باربرداری برای خطوط تولیدی که حق توقف ندارند</h1>
-        <p class="hero-lead">
-          عرضه تخصصی سیم‌بکسل، شگل، زنجیر، قلاب و تسمه حمل بار برای صنایع <strong>فولاد، معدن و تله‌کابین</strong>؛ همراه با <strong>سرتیفیکیت کارخانه مبدأ (<bdi>MTC</bdi>)، گواهی تست کشش معتبر، مشاوره فنی پیش از خرید و پشتیبانی پس از فروش.</strong>
+        <h1>تأمین سریع تجهیزات باربرداری با گواهی اصالت و تست کشش</h1>
+        <p>
+          سیم‌بکسل، شگل، زنجیر، قلاب و تسمه حمل بار برای کارخانه‌های فولاد، معادن و خطوط تله‌کابین. هر سفارش با سرتیفیکیت کارخانه مبدأ (<bdi>MTC</bdi>) و مشاوره فنی تحویل می‌شود.
         </p>
         <div class="hero-actions">
-          <a href="#catalog" class="btn btn-primary">مشاهده کاتالوگ و استعلام فوری</a>
-          <a href="#calculator" class="btn btn-ghost-light">ماشین‌حساب <bdi>WLL</bdi> و زاویه اسلینگ</a>
-        </div>
-        <div class="hero-proof">
-          <div class="proof-item">
-            <strong><bdi>MTC</bdi> + تست کشش</strong>
-            <span>تحویل مستند با شناسنامه اصالت</span>
-          </div>
-          <div class="proof-item">
-            <strong>توزیع سریع <bdi>B2B</bdi></strong>
-            <span>جلوگیری از توقف جرثقیل و خط</span>
-          </div>
-          <div class="proof-item">
-            <strong>فولاد · معدن · تله‌کابین</strong>
-            <span>پاسخگوی الزامات سخت‌گیرانه <bdi>HSE</bdi></span>
-          </div>
+          <a href="#catalog" class="btn btn-primary">مشاهده کاتالوگ</a>
+          <a href="#calculator" class="btn btn-secondary">محاسبه زاویه اسلینگ</a>
         </div>
       </div>
 
-      <!-- Instant MTC / Certificate Verification Widget -->
-      <aside class="hero-panel" id="verify" aria-label="استعلام اصالت گواهی تست کشش">
-        <div class="hero-panel-head">
-          <div>
-            <h2>استعلام سریع اصالت گواهی <bdi>MTC</bdi></h2>
-            <p>بررسی آنی شماره بچ یا گواهی تست کشش کالا</p>
-          </div>
-          <!-- Secondary Certification Seal 4-D -->
-          <svg width="58" height="58" viewBox="0 0 100 100" fill="none" aria-label="مهر کنترل کیفیت بَستار">
-            <defs>
-              <path id="sealTopH" d="M 16,50 A 34,34 0 1,1 84,50" />
-              <path id="sealBotH" d="M 14,52 A 36,36 0 0,0 86,52" />
-            </defs>
-            <circle cx="50" cy="50" r="46" fill="#0C4A60"/>
-            <circle cx="50" cy="50" r="41" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.7"/>
-            <circle cx="50" cy="50" r="24" fill="none" stroke="#F06A1A" stroke-width="1.8"/>
-            <text font-size="8.2" font-weight="900" fill="#FFFFFF" letter-spacing="2.2"><textPath href="#sealTopH" startOffset="50%" text-anchor="middle">BASTAR</textPath></text>
-            <text font-size="6.4" font-weight="700" fill="#FF9E5E" letter-spacing="1.6"><textPath href="#sealBotH" startOffset="50%" text-anchor="middle">CERTIFIED</textPath></text>
-            <path d="M50 32 L60 44 H53.5 V54 H46.5 V44 H40 Z" fill="#F06A1A"/>
-            <path d="M36 55 C36 63 42 68 50 68 C58 68 64 63 64 55" fill="none" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <form id="mtcForm">
-          <div class="mini-field">
-            <label for="mtcInput">شماره سریال / بچ نامبر درج‌شده روی تگ کالا</label>
-            <input id="mtcInput" type="text" placeholder="مثلاً: BST-1405-8841" dir="ltr" style="text-align:center; font-weight:700;" />
-          </div>
-          <div class="sample-chips">
-            <span>نمونه آزمایشی:</span>
-            <button type="button" class="chip-btn" data-code="BST-1405-8841"><bdi>BST-1405-8841</bdi></button>
-            <button type="button" class="chip-btn" data-code="BST-1405-9023"><bdi>BST-1405-9023</bdi></button>
-          </div>
-          <button type="submit" class="btn btn-navy" style="width:100%;">استعلام اصالت و تست کشش</button>
-        </form>
-
-        <div id="mtcResult" class="mtc-result" role="status" aria-live="polite"></div>
-      </aside>
+      <div class="hero-mark-stage" aria-label="نشان رسمی بَستار">
+        <!-- Single Approved B2 Logo on Dark Steel Blue -->
+        <svg width="168" height="168" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+          <path fill="#F06A1A" d="M 46,40 H 138 C 178,40 202,62 202,92 C 202,118 184,138 154,142 L 124,112 C 150,112 164,104 164,91 C 164,78 152,70 134,70 H 82 V 136 L 46,100 Z"/>
+          <path fill="#FFFFFF" d="M 46,120 L 82,156 V 186 H 140 C 160,186 172,176 172,162 C 172,148 160,139 138,139 H 102 L 131,110 H 142 C 184,110 210,132 210,164 C 210,196 182,218 138,218 H 46 Z"/>
+        </svg>
+        <div class="hero-mark-caption">شرکت ایمن تجهیز بستار</div>
+      </div>
     </div>
   </section>
 
-  <!-- ================= TECHNICAL CATALOG ================= -->
+  <!-- ================= 2. PROOF BAND ================= -->
+  <section class="proof-band" aria-label="تعهدات اصلی">
+    <div class="wrap proof-grid">
+      <div class="proof-item">
+        <h2>تحویل سالم و مستند</h2>
+        <p>همراه با سرتیفیکیت کارخانه مبدأ و گزارش تست کشش معتبر.</p>
+      </div>
+      <div class="proof-item">
+        <h2>ارسال در کوتاه‌ترین زمان</h2>
+        <p>پاسخگویی سریع به سفارش‌های فوری برای کاهش توقف خط تولید.</p>
+      </div>
+      <div class="proof-item">
+        <h2>مشاوره پیش از خرید</h2>
+        <p>بررسی بافت، گرید و ظرفیت بار متناسب با شرایط واقعی کار.</p>
+      </div>
+      <div class="proof-item">
+        <h2>پشتیبانی پس از فروش</h2>
+        <p>راهنمایی نصب اصولی و پیگیری در صورت وجود هرگونه نقص کالا.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. TECHNICAL CATALOG ================= -->
   <section class="section" id="catalog">
     <div class="wrap">
       <div class="section-head">
-        <div>
-          <h2>کاتالوگ فنی و استعلام سریع <bdi>(RFQ)</bdi></h2>
-          <p>اقلام مورد نیاز را فیلتر کرده، مشخصات فنی را بررسی کنید و برای دریافت پیش‌فاکتور رسمی به سبد استعلام بیفزایید.</p>
-        </div>
-        <input type="search" id="catalogSearch" class="search-input" placeholder="جستجو در نام، گرید یا سایز (مثلاً شگل، 6x36)..." aria-label="جستجو در کاتالوگ" />
+        <h2>کاتالوگ فنی محصولات</h2>
+        <p>اقلام مورد نیاز را بر اساس دسته‌بندی یا استاندارد پیدا کنید و برای دریافت پیش‌فاکتور رسمی به سبد استعلام بیفزایید.</p>
       </div>
 
-      <div class="catalog-controls">
-        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="دسته‌بندی محصولات">
-          <button type="button" class="cat-tab active" data-cat="all">همه محصولات</button>
-          <button type="button" class="cat-tab" data-cat="wirerope">سیم‌بکسل</button>
-          <button type="button" class="cat-tab" data-cat="shackle">شگل و اتصالات</button>
-          <button type="button" class="cat-tab" data-cat="chain">زنجیر و قلاب</button>
-          <button type="button" class="cat-tab" data-cat="sling">تسمه حمل بار</button>
+      <div class="catalog-toolbar">
+        <div class="tabs" id="catTabs" role="tablist" aria-label="دسته‌بندی محصولات">
+          <button type="button" class="tab-btn active" data-cat="all">همه</button>
+          <button type="button" class="tab-btn" data-cat="wirerope">سیم‌بکسل</button>
+          <button type="button" class="tab-btn" data-cat="shackle">شگل و اتصالات</button>
+          <button type="button" class="tab-btn" data-cat="chain">زنجیر و قلاب</button>
+          <button type="button" class="tab-btn" data-cat="sling">تسمه حمل بار</button>
         </div>
+        <input type="search" id="searchInput" class="search-box" placeholder="جستجو در نام، کد یا استاندارد..." aria-label="جستجو در کاتالوگ" />
       </div>
 
-      <div class="product-grid" id="productGrid"></div>
+      <div class="ledger-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th style="width:36%;">کالا و کد فنی</th>
+              <th style="width:16%;">بازه سایز</th>
+              <th style="width:14%;">گرید</th>
+              <th style="width:12%;">ظرفیت بار</th>
+              <th style="width:12%;">استاندارد</th>
+              <th style="width:10%;">استعلام</th>
+            </tr>
+          </thead>
+          <tbody id="catalogRows"></tbody>
+        </table>
+      </div>
+      <p id="emptyCatalog" style="display:none; padding:32px 0; color:var(--muted); font-size:0.92rem;">
+        موردی با این عبارت پیدا نشد. فیلتر را روی «همه» بگذارید یا واژه دیگری جستجو کنید.
+      </p>
     </div>
   </section>
 
-  <!-- ================= INTERACTIVE WLL CALCULATOR ================= -->
-  <section class="section section-surface" id="calculator">
+  <!-- ================= 4. SLING CALCULATOR ================= -->
+  <section class="section section-tint" id="calculator">
     <div class="wrap">
       <div class="section-head">
-        <div>
-          <h2>ماشین‌حساب مهندسی زاویه اسلینگ و کشش شاخه</h2>
-          <p>پیش از انتخاب سیم‌بکسل، زنجیر یا تسمه، اثر زاویه کار بر افزایش تنش هر شاخه را محاسبه کنید تا از خرید غیرایمن جلوگیری شود.</p>
-        </div>
+        <h2>محاسبه کشش شاخه و زاویه اسلینگ</h2>
+        <p>کاهش زاویه اسلینگ نیروی واقعی روی هر شاخه را افزایش می‌دهد. پیش از ثبت سفارش، عدد تقریبی ظرفیت مورد نیاز را بررسی کنید.</p>
       </div>
 
-      <div class="calc-grid">
-        <div class="calc-box">
-          <div class="calc-row-2">
-            <div class="calc-field">
+      <div class="calc-layout">
+        <div class="calc-controls">
+          <div class="field-pair">
+            <div class="field">
               <label for="calcLoad">وزن کل بار (تن)</label>
-              <input type="number" id="calcLoad" value="10" min="0.5" max="500" step="0.5" class="num" />
+              <input type="number" id="calcLoad" value="10" min="0.5" max="500" step="0.5" />
             </div>
-            <div class="calc-field">
-              <label for="calcLegs">تعداد شاخه فعال</label>
+            <div class="field">
+              <label for="calcLegs">تعداد شاخه</label>
               <select id="calcLegs">
                 <option value="1">۱ شاخه عمودی</option>
-                <option value="2" selected>۲ شاخه (استاندارد)</option>
-                <option value="3">۴ شاخه (محاسبه ایمن بر ۳ شاخه فعال)</option>
+                <option value="2" selected>۲ شاخه</option>
+                <option value="3">۴ شاخه (مبنای ایمن ۳ شاخه)</option>
               </select>
             </div>
           </div>
 
-          <div class="calc-field">
+          <div class="field">
             <label for="calcAngle">
               <span>زاویه اسلینگ با افق</span>
-              <strong id="angleReadout" class="num" style="color:var(--orange);">۶۰ درجه</strong>
+              <strong id="angleText" style="color:var(--orange);">۶۰ درجه</strong>
             </label>
-            <input type="range" id="calcAngle" min="30" max="90" value="60" step="5" />
-            <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--muted); margin-top:4px;">
-              <span>۳۰° (تنش بحرانی)</span>
-              <span>۴۵° (حد هشدار)</span>
-              <span>۶۰° (بهینه)</span>
-              <span>۹۰° (عمودی)</span>
+            <input type="range" id="calcAngle" min="30" max="90" step="5" value="60" />
+            <div class="range-marks">
+              <span>۳۰°</span>
+              <span>۴۵°</span>
+              <span>۶۰°</span>
+              <span>۹۰°</span>
             </div>
           </div>
 
-          <p style="font-size:0.8rem; color:var(--muted); line-height:1.7;">
-            <strong>نکته ایمنی <bdi>EN/ISO</bdi>:</strong> در اسلینگ ۴ شاخه به‌دلیل احتمال توزیع نامتوازن بار، محاسبه مهندسی به‌صورت ایمن بر مبنای <strong>۳ شاخه فعال</strong> انجام می‌شود. این ابزار جهت برآورد اولیه است؛ برای بارهای حساس با تیم فنی بَستار هماهنگ کنید.
+          <p class="calc-note">
+            این ابزار یک برآورد مهندسی اولیه مطابق اصول باربرداری <bdi>EN/ISO</bdi> است. در اسلینگ چهارشاخه به‌دلیل احتمال توزیع نامتوازن بار، محاسبه روی سه شاخه فعال انجام می‌شود.
           </p>
         </div>
 
-        <div class="calc-result-panel">
-          <div class="sling-svg-wrap" aria-hidden="true">
-            <svg id="slingDiagram" width="260" height="145" viewBox="0 0 260 145">
-              <!-- Crane Hook Point -->
-              <circle cx="130" cy="18" r="6" fill="#F06A1A"/>
-              <line id="legLeft" x1="130" y1="18" x2="72" y2="108" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-              <line id="legRight" x1="130" y1="18" x2="188" y2="108" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-              <!-- Load Block -->
-              <rect x="64" y="108" width="132" height="26" rx="4" fill="#F06A1A"/>
-              <text id="loadLabel" x="130" y="125" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">بار کل: 10 تن</text>
-              <!-- Horizon Reference -->
-              <line x1="40" y1="108" x2="220" y2="108" stroke="rgba(255,255,255,0.3)" stroke-dasharray="4 4"/>
-              <text id="angleTag" x="130" y="64" text-anchor="middle" fill="#FFAE7A" font-size="11" font-weight="800">60°</text>
+        <div class="calc-output">
+          <div class="diagram-stage" aria-hidden="true">
+            <svg width="260" height="142" viewBox="0 0 260 142">
+              <circle cx="130" cy="16" r="5.5" fill="#F06A1A" />
+              <line id="legL" x1="130" y1="16" x2="72" y2="106" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+              <line id="legR" x1="130" y1="16" x2="188" y2="106" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+              <rect x="64" y="106" width="132" height="26" rx="4" fill="#F06A1A" />
+              <text id="svgLoad" x="130" y="123" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">بار کل: 10 تن</text>
+              <line x1="36" y1="106" x2="224" y2="106" stroke="rgba(255,255,255,0.28)" stroke-dasharray="4 4" />
+              <text id="svgAngle" x="130" y="64" text-anchor="middle" fill="#FFAD75" font-size="11" font-weight="800">60°</text>
             </svg>
           </div>
 
-          <div class="calc-metrics">
-            <div class="metric">
-              <span>نیروی کششی واقعی روی هر شاخه</span>
-              <strong id="legTensionTon" class="num">5.77 تن</strong>
+          <div class="result-pair">
+            <div class="result-cell">
+              <span>کشش واقعی روی هر شاخه</span>
+              <strong id="outTension">5.77 تن</strong>
             </div>
-            <div class="metric">
-              <span>حداقل <bdi>WLL</bdi> پیشنهادی (با ضریب)</span>
-              <strong id="recommendedWll" class="num">6.3 تن</strong>
+            <div class="result-cell">
+              <span>حداقل ظرفیت پیشنهادی</span>
+              <strong id="outWll">6.3 تن</strong>
             </div>
           </div>
 
-          <div id="calcAlert" class="calc-alert safe">
-            وضعیت ایمن: زاویه ۶۰ درجه بهترین تعادل بین ظرفیت باربرداری و پایداری بار را فراهم می‌کند.
+          <div class="calc-status" id="calcStatus">
+            زاویه ۶۰ درجه تعادل مناسبی میان ظرفیت باربرداری و پایداری بار دارد.
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= TARGET INDUSTRIES ================= -->
+  <!-- ================= 5. MTC VERIFICATION ================= -->
+  <section class="section" id="verify">
+    <div class="wrap mtc-grid">
+      <div>
+        <div class="section-head" style="margin-bottom:24px;">
+          <h2>بررسی گواهی اصالت و تست کشش</h2>
+          <p>شماره بچ یا سریال درج‌شده روی تگ بسته‌بندی را وارد کنید. این بخش در نسخه پیش‌نمایش با دو کد نمونه آزمایشی کار می‌کند.</p>
+        </div>
+
+        <form class="mtc-form" id="mtcForm">
+          <div class="mtc-input-row">
+            <input id="mtcInput" type="text" placeholder="BST-1405-8841" aria-label="شماره بچ نامبر" />
+            <button type="submit" class="btn btn-primary">بررسی گواهی</button>
+          </div>
+          <div class="sample-row">
+            <span>کدهای نمونه:</span>
+            <button type="button" class="sample-btn" data-sample="BST-1405-8841"><bdi>BST-1405-8841</bdi></button>
+            <button type="button" class="sample-btn" data-sample="BST-1405-9023"><bdi>BST-1405-9023</bdi></button>
+          </div>
+        </form>
+      </div>
+
+      <div class="mtc-record valid" id="mtcOutput" role="status" aria-live="polite">
+        <div class="mtc-record-head">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <svg width="26" height="26" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+              <path fill="#F06A1A" d="M 46,40 H 138 C 178,40 202,62 202,92 C 202,118 184,138 154,142 L 124,112 C 150,112 164,104 164,91 C 164,78 152,70 134,70 H 82 V 136 L 46,100 Z"/>
+              <path fill="#0C4A60" d="M 46,120 L 82,156 V 186 H 140 C 160,186 172,176 172,162 C 172,148 160,139 138,139 H 102 L 131,110 H 142 C 184,110 210,132 210,164 C 210,196 182,218 138,218 H 46 Z"/>
+            </svg>
+            <strong id="mtcHeadText" style="color:var(--ok);">نمونه گواهی معتبر (نمایش آزمایشی)</strong>
+          </div>
+          <span id="mtcCodeBadge" style="font-size:0.8rem; font-weight:800; color:var(--navy);"><bdi>BST-1405-8841</bdi></span>
+        </div>
+        <dl class="mtc-dl" id="mtcDetails">
+          <div><dt>شرح کالا</dt><dd>سیم‌بکسل فولادی 6×36 مغز فولادی (سایز ۲۴)</dd></div>
+          <div><dt>استاندارد</dt><dd><bdi>EN 12385-4</bdi></dd></div>
+          <div><dt>ظرفیت مجاز (<bdi>WLL</bdi>)</dt><dd>۸.۲ تن</dd></div>
+          <div><dt>بار تست کشش</dt><dd>۱۶.۴ تن (تأییدشده)</dd></div>
+          <div><dt>تاریخ صدور</dt><dd>۱۴۰۵/۰۹/۱۸</dd></div>
+          <div><dt>مستند همراه</dt><dd>سرتیفیکیت کارخانه مبدأ (<bdi>MTC 3.1</bdi>)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. STATEMENT BAND ================= -->
+  <section class="statement">
+    <div class="wrap statement-inner">
+      <h2>در باربرداری سنگین، یک اتصال بدون شناسنامه می‌تواند کل خط تولید را متوقف کند.</h2>
+      <p>بَستار برای کارفرمایانی طراحی شده است که به‌جای خرید پراکنده و ریسک کالای نامشخص، به یک تأمین‌کننده سریع با مستندات فنی قابل ارائه در ممیزی نیاز دارند.</p>
+    </div>
+  </section>
+
+  <!-- ================= 7. INDUSTRIES (EDITORIAL ROWS) ================= -->
   <section class="section" id="industries">
     <div class="wrap">
       <div class="section-head">
-        <div>
-          <h2>صنایع راهبردی تحت پوشش بَستار</h2>
-          <p>تمرکز تخصصی ما روی صنایعی است که کوچک‌ترین خطا یا تأخیر، هزینه توقف خط یا ریسک جانی به همراه دارد.</p>
-        </div>
-        <button type="button" class="btn btn-outline" id="vendorBtn">درخواست پکیج وندورلیست</button>
+        <h2>صنایع تحت پوشش</h2>
+        <p>تمرکز ما بر سه صنعت اصلی است که سرعت تأمین و اصالت مستند در آن‌ها تعیین‌کننده است.</p>
       </div>
 
-      <div class="industry-grid">
-        <article class="ind-card primary">
-          <div class="ind-role">بخش اصلی — موتور تداوم تولید</div>
+      <div class="ind-rows">
+        <div class="ind-row">
           <h3>کارخانه‌های فولاد و صنایع سنگین</h3>
-          <p>تأمین سریع سیم‌بکسل‌های جرثقیل سقفی، شگل‌ها و زنجیرهای گرید بالا برای خطوط پیوسته و عملیات اورهال.</p>
-          <ul class="ind-list">
-            <li>ارسال فوری جهت کاهش خسارت توقف خط (<bdi>Downtime</bdi>)</li>
-            <li>گواهی تست کشش و <bdi>MTC</bdi> معتبر برای ممیزی <bdi>HSE</bdi></li>
-            <li>امکان انعقاد قرارداد تأمین سالانه</li>
+          <p>تأمین سیم‌بکسل‌های جرثقیل سقفی، شگل و زنجیرهای گرید بالا برای خطوط پیوسته و برنامه‌های تعمیرات اساسی.</p>
+          <ul>
+            <li>تحویل سریع برای کاهش زمان توقف خط</li>
+            <li>گواهی تست کشش و <bdi>MTC</bdi> قابل ارائه به واحد <bdi>HSE</bdi></li>
+            <li>آمادگی برای قرارداد تأمین دوره‌ای</li>
           </ul>
-        </article>
+        </div>
 
-        <article class="ind-card primary">
-          <div class="ind-role">بخش اصلی — سرعت و دوام در شرایط سخت</div>
+        <div class="ind-row">
           <h3>معادن بزرگ و پیمانکاران معدنی</h3>
-          <p>عرضه تجهیزات مقاوم در برابر سایش، ضربه و شرایط آب‌وهوایی دشوار برای ماشین‌آلات استخراج و بارگیری.</p>
-          <ul class="ind-list">
-            <li>تأمین یکپارچه کل سبد اتصالات در یک سفارش</li>
+          <p>عرضه یکپارچه اتصالات مقاوم در برابر سایش و ضربه برای ماشین‌آلات استخراج و بارگیری در شرایط سخت.</p>
+          <ul>
+            <li>تأمین کل سبد اتصالات در یک سفارش</li>
             <li>مشاوره فنی برای انتخاب بافت و مغزی مناسب</li>
-            <li>پشتیبانی واقعی در نصب و خدمات پس از فروش</li>
+            <li>ارسال ایمن با تگ اصالت مقاوم در محیط کار</li>
           </ul>
-        </article>
+        </div>
 
-        <article class="ind-card anchor">
-          <div class="ind-role">لنگر اعتبار ایمنی — حساسیت جانی</div>
-          <h3>خطوط تله‌کابین و حمل‌ونقل نفر</h3>
-          <p>تأمین اقلام حساس با بالاترین سطح شفافیت مستندات اصالت، کد رهگیری و بازرسی فنی پیش از تحویل.</p>
-          <ul class="ind-list">
-            <li>ارائه کامل پرونده <bdi>MTC</bdi> کارخانه مبدأ و گزارش آزمایش</li>
-            <li>کنترل کیفی دابل‌چک با مهر اصالت بَستار (<bdi>QC PASS</bdi>)</li>
-            <li>ردیابی دقیق از روی تگ اصالت بسته‌بندی</li>
+        <div class="ind-row">
+          <h3>خطوط تله‌کابین</h3>
+          <p>تأمین اقلام حساس با بالاترین شفافیت در کد رهگیری، بازرسی ظاهری پیش از ارسال و سرتیفیکیت معتبر کارخانه مبدأ.</p>
+          <ul>
+            <li>ارائه کامل پرونده فنی همراه هر محموله</li>
+            <li>قابلیت ردیابی از روی بچ نامبر و تگ بسته‌بندی</li>
+            <li>همراهی فنی پیش از خرید و پس از نصب</li>
           </ul>
-        </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 8. PROCESS & FINAL ACTION ================= -->
+  <section class="section section-tint" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>روند ثبت سفارش</h2>
+        <p>سه مرحله روشن از دریافت نیاز فنی تا تحویل مستند در محل پروژه.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="step">
+          <h3>انتخاب فنی و استعلام</h3>
+          <p>اقلام را در سبد استعلام قرار دهید یا مشخصات بار را برای بررسی کارشناسی و صدور پیش‌فاکتور ارسال کنید.</p>
+        </div>
+        <div class="step">
+          <h3>آماده‌سازی مستندات</h3>
+          <p>کالا همراه با سرتیفیکیت مبدأ (<bdi>MTC</bdi>) و گواهی تست کشش بررسی و با تگ مشخصات بسته‌بندی می‌شود.</p>
+        </div>
+        <div class="step">
+          <h3>ارسال سریع و پشتیبانی</h3>
+          <p>محموله در کوتاه‌ترین زمان ارسال می‌شود و تیم فنی برای راهنمایی نصب یا پیگیری احتمالی در دسترس است.</p>
+        </div>
+      </div>
+
+      <div class="cta-strip">
+        <div>
+          <h3>نیاز به استعلام رسمی یا مشاوره فنی دارید؟</h3>
+          <p>اقلام مورد نظرتان را به سبد استعلام اضافه کنید تا خلاصه آماده ارسال برایتان تنظیم شود.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="openCartFromCta">باز کردن سبد استعلام</button>
       </div>
     </div>
   </section>
@@ -1223,61 +1412,57 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <svg width="36" height="36" viewBox="0 0 256 256" fill="none" aria-hidden="true">
               <path fill="#F06A1A" d="M 46,40 H 138 C 178,40 202,62 202,92 C 202,118 184,138 154,142 L 124,112 C 150,112 164,104 164,91 C 164,78 152,70 134,70 H 82 V 136 L 46,100 Z"/>
               <path fill="#FFFFFF" d="M 46,120 L 82,156 V 186 H 140 C 160,186 172,176 172,162 C 172,148 160,139 138,139 H 102 L 131,110 H 142 C 184,110 210,132 210,164 C 210,196 182,218 138,218 H 46 Z"/>
             </svg>
-            <div>
-              <strong style="color:#FFFFFF; font-size:1.25rem; font-weight:900;">بَستار</strong>
-              <span style="display:block; direction:ltr; font-size:0.62rem; letter-spacing:2.8px; color:#FF9E5E; font-weight:800;">BASTAR</span>
-            </div>
+            <strong style="font-size:1.3rem; font-weight:900; color:#FFFFFF;">بَستار</strong>
           </div>
-          <p>
-            <strong>شرکت ایمن تجهیز بستار</strong> — تأمین‌کننده تخصصی و سریع تجهیزات اتصالی و باربرداری صنعتی با سرتیفیکیت کارخانه مبدأ (<bdi>MTC</bdi>) و گواهی تست کشش معتبر.
-          </p>
+          <p>شرکت ایمن تجهیز بستار — تأمین‌کننده تخصصی تجهیزات اتصالی و باربرداری صنعتی برای فولاد، معدن و تله‌کابین.</p>
         </div>
 
         <div>
-          <h4>دسترسی سریع</h4>
+          <h4>بخش‌های سایت</h4>
           <ul>
-            <li><a href="#catalog">کاتالوگ فنی محصولات</a></li>
-            <li><a href="#calculator">ماشین‌حساب <bdi>WLL</bdi> و زاویه اسلینگ</a></li>
-            <li><a href="#verify">استعلام اصالت گواهی <bdi>MTC</bdi></a></li>
+            <li><a href="#catalog">کاتالوگ فنی</a></li>
+            <li><a href="#calculator">محاسبه زاویه اسلینگ</a></li>
+            <li><a href="#verify">بررسی گواهی اصالت</a></li>
             <li><a href="#industries">صنایع تحت پوشش</a></li>
           </ul>
         </div>
 
         <div>
-          <h4>اطلاعات تماس رسمی</h4>
+          <h4>اطلاعات تماس (در حال تکمیل)</h4>
           <p>
             تلفن: ........................<br/>
             ایمیل: ........................<br/>
             آدرس: ........................................<br/>
-            شماره ثبت: ................ | شناسه ملی: ................
+            شماره ثبت: ................
           </p>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© ۱۴۰۵ شرکت ایمن تجهیز بستار — برند تجاری بَستار (<bdi>BASTAR</bdi>)</span>
-        <span>نسخه پروتوتایپ تعاملی — طراحی‌شده با سیستم نشان <bdi>B2</bdi> و مهر اصالت <bdi>۴-د</bdi></span>
+        <span>© ۱۴۰۵ شرکت ایمن تجهیز بستار</span>
+        <span>نسخه پیش‌نمایش آنلاین — اطلاعات تماس و دیتابیس گواهی‌ها نمونه هستند</span>
       </div>
     </div>
   </footer>
 
-  <!-- ================= RFQ CART DRAWER ================= -->
-  <div class="drawer-backdrop" id="rfqBackdrop" role="dialog" aria-modal="true" aria-label="سبد استعلام قیمت سازمانی">
+  <!-- ================= RFQ DRAWER ================= -->
+  <div class="backdrop" id="cartBackdrop" role="dialog" aria-modal="true" aria-label="سبد استعلام قیمت">
     <div class="drawer">
       <div class="drawer-head">
-        <h3>سبد استعلام قیمت رسمی <bdi>(RFQ)</bdi></h3>
-        <button type="button" class="close-btn" id="closeRfqBtn" aria-label="بستن">×</button>
+        <h3>سبد استعلام قیمت</h3>
+        <button type="button" class="close-btn" id="closeCartBtn" aria-label="بستن">×</button>
       </div>
-      <div class="drawer-body" id="rfqBody"></div>
+      <div class="drawer-body" id="cartBody"></div>
       <div class="drawer-foot">
-        <input type="text" id="rfqCompany" placeholder="نام شرکت / کارخانه (اختیاری)" style="padding:9px 12px; border:1px solid var(--rule); border-radius:6px; font-size:0.86rem;" />
-        <input type="tel" id="rfqPhone" placeholder="شماره تماس یا واتساپ جهت ارسال پیش‌فاکتور" dir="ltr" style="padding:9px 12px; border:1px solid var(--rule); border-radius:6px; font-size:0.86rem; text-align:right;" />
-        <button type="button" class="btn btn-primary" id="submitRfqBtn" style="width:100%;">ثبت و کپی خلاصه استعلام جهت ارسال</button>
+        <input type="text" id="rfqCompany" placeholder="نام شرکت یا پروژه (اختیاری)" />
+        <input type="tel" id="rfqPhone" placeholder="شماره تماس (اختیاری در نسخه دمو)" dir="ltr" style="text-align:right;" />
+        <textarea id="rfqNote" rows="2" placeholder="سایز، متراژ یا توضیح فنی (اختیاری)"></textarea>
+        <button type="button" class="btn btn-primary" id="copyRfqBtn" style="width:100%;">کپی متن استعلام</button>
       </div>
     </div>
   </div>
@@ -1287,239 +1472,258 @@
   <script>
     const PRODUCTS = [
       { id: 'wr-636', cat: 'wirerope', catLabel: 'سیم‌بکسل', name: 'سیم‌بکسل فولادی 6×36 مغز فولادی (IWRC)', code: 'BST-WR-636', size: '۱۲ تا ۵۲ میلی‌متر', grade: '1960 N/mm²', wll: 'تا ۲۵ تن', std: 'EN 12385-4' },
-      { id: 'wr-rot', cat: 'wirerope', catLabel: 'سیم‌بکسل', name: 'سیم‌بکسل نتاب (ضدچرخش) جرثقیل و تاورکرین', code: 'BST-WR-NR35', size: '۱۰ تا ۳۶ میلی‌متر', grade: '1960 N/mm²', wll: 'تا ۱۸ تن', std: 'EN 12385-4' },
-      { id: 'sh-bow', cat: 'shackle', catLabel: 'شگل و اتصالات', name: 'شگل نعل‌اسبی پین‌مهره‌دار (Bolt Type Bow Shackle)', code: 'BST-SH-G2130', size: '1/2 تا 3 اینچ', grade: 'Grade 6', wll: '۲ تا ۸۵ تن', std: 'EN 13889' },
-      { id: 'sh-d', cat: 'shackle', catLabel: 'شگل و اتصالات', name: 'شگل ساده (D-Shackle) سنگین‌کار معدن و فولاد', code: 'BST-SH-G2150', size: '5/8 تا 2.5 اینچ', grade: 'Grade 6', wll: '۳.۲ تا ۵۵ تن', std: 'EN 13889' },
-      { id: 'ch-g80', cat: 'chain', catLabel: 'زنجیر و قلاب', name: 'زنجیر باربرداری فولادی گرید ۸۰ (G80 Alloy)', code: 'BST-CH-G80', size: '۶ تا ۲۶ میلی‌متر', grade: 'Grade 80', wll: '۱.۱۲ تا ۲۱.۲ تن', std: 'EN 818-2' },
-      { id: 'hk-eye', cat: 'chain', catLabel: 'زنجیر و قلاب', name: 'قلاب اسلینگ چشمی ضامن‌دار (Sling Hook)', code: 'BST-HK-G10', size: '۷ تا ۲۲ میلی‌متر', grade: 'Grade 100', wll: '۲ تا ۱۹ تن', std: 'EN 1677-2' },
-      { id: 'sl-flat', cat: 'sling', catLabel: 'تسمه حمل بار', name: 'تسمه حمل بار پلی‌استر تخت دولایه (Flat Webbing)', code: 'BST-SL-SF7', size: 'عرض ۶۰ تا ۳۰۰ میلی‌متر', grade: 'SF 7:1', wll: '۱ تا ۲۰ تن', std: 'EN 1492-1' },
-      { id: 'sl-round', cat: 'sling', catLabel: 'تسمه حمل بار', name: 'تسمه گرد بی‌انتها (Round Sling) سنگین‌کار', code: 'BST-SL-RND', size: 'طول ۱ تا ۱۲ متر', grade: 'SF 7:1', wll: '۲ تا ۴۰ تن', std: 'EN 1492-2' },
-      { id: 'wr-clip', cat: 'shackle', catLabel: 'شگل و اتصالات', name: 'بست بکسل فورج‌شده سنگین‌کار (Heavy Clip)', code: 'BST-CL-G450', size: '۶ تا ۴۰ میلی‌متر', grade: 'Forged Steel', wll: 'مطابق EN', std: 'EN 13411-5' }
+      { id: 'wr-rot', cat: 'wirerope', catLabel: 'سیم‌بکسل', name: 'سیم‌بکسل نتاب جرثقیل و تاورکرین', code: 'BST-WR-NR35', size: '۱۰ تا ۳۶ میلی‌متر', grade: '1960 N/mm²', wll: 'تا ۱۸ تن', std: 'EN 12385-4' },
+      { id: 'sh-bow', cat: 'shackle', catLabel: 'شگل و اتصالات', name: 'شگل نعل‌اسبی پین‌مهره‌دار (G2130)', code: 'BST-SH-G2130', size: '1/2 تا 3 اینچ', grade: 'Grade 6', wll: '۲ تا ۸۵ تن', std: 'EN 13889' },
+      { id: 'sh-d', cat: 'shackle', catLabel: 'شگل و اتصالات', name: 'شگل ساده سنگین‌کار (D-Shackle)', code: 'BST-SH-G2150', size: '5/8 تا 2.5 اینچ', grade: 'Grade 6', wll: '۳.۲ تا ۵۵ تن', std: 'EN 13889' },
+      { id: 'ch-g80', cat: 'chain', catLabel: 'زنجیر و قلاب', name: 'زنجیر باربرداری فولادی گرید ۸۰', code: 'BST-CH-G80', size: '۶ تا ۲۶ میلی‌متر', grade: 'Grade 80', wll: '۱.۱۲ تا ۲۱.۲ تن', std: 'EN 818-2' },
+      { id: 'hk-eye', cat: 'chain', catLabel: 'زنجیر و قلاب', name: 'قلاب اسلینگ چشمی ضامن‌دار', code: 'BST-HK-G10', size: '۷ تا ۲۲ میلی‌متر', grade: 'Grade 100', wll: '۲ تا ۱۹ تن', std: 'EN 1677-2' },
+      { id: 'sl-flat', cat: 'sling', catLabel: 'تسمه حمل بار', name: 'تسمه حمل بار پلی‌استر تخت دولایه', code: 'BST-SL-SF7', size: 'عرض ۶۰ تا ۳۰۰ میلی‌متر', grade: 'SF 7:1', wll: '۱ تا ۲۰ تن', std: 'EN 1492-1' },
+      { id: 'sl-round', cat: 'sling', catLabel: 'تسمه حمل بار', name: 'تسمه گرد بی‌انتها سنگین‌کار', code: 'BST-SL-RND', size: 'طول ۱ تا ۱۲ متر', grade: 'SF 7:1', wll: '۲ تا ۴۰ تن', std: 'EN 1492-2' },
+      { id: 'wr-clip', cat: 'shackle', catLabel: 'شگل و اتصالات', name: 'بست بکسل فورج‌شده سنگین‌کار', code: 'BST-CL-G450', size: '۶ تا ۴۰ میلی‌متر', grade: 'Forged Steel', wll: 'مطابق EN', std: 'EN 13411-5' }
     ];
 
-    const MTC_DB = {
-      'BST-1405-8841': { item: 'سیم‌بکسل 6×36 مغز فولادی (سایز ۲۴)', wll: '۸.۲ تن', testLoad: '۱۶.۴ تن (تأییدشده)', date: '۱۴۰۵/۰۹/۱۸', mill: 'سرتیفیکیت معتبر کارخانه مبدأ (MTC 3.1)' },
-      'BST-1405-9023': { item: 'شگل نعل‌اسبی پین‌مهره‌دار G2130 (سایز 1.5 اینچ)', wll: '۱۷ تن', testLoad: '۳۴ تن (تأییدشده)', date: '۱۴۰۵/۰۹/۲۴', mill: 'سرتیفیکیت معتبر کارخانه مبدأ (MTC 3.1)' }
+    const MTC_SAMPLES = {
+      'BST-1405-8841': { item: 'سیم‌بکسل فولادی 6×36 مغز فولادی (سایز ۲۴)', std: 'EN 12385-4', wll: '۸.۲ تن', testLoad: '۱۶.۴ تن (تأییدشده)', date: '۱۴۰۵/۰۹/۱۸', mill: 'سرتیفیکیت کارخانه مبدأ (MTC 3.1)' },
+      'BST-1405-9023': { item: 'شگل نعل‌اسبی پین‌مهره‌دار G2130 (سایز 1.5 اینچ)', std: 'EN 13889', wll: '۱۷ تن', testLoad: '۳۴ تن (تأییدشده)', date: '۱۴۰۵/۰۹/۲۴', mill: 'سرتیفیکیت کارخانه مبدأ (MTC 3.1)' }
     };
 
-    let activeCat = 'all';
-    const rfqCart = new Map();
+    const WLL_STEPS = [1, 1.5, 2, 3.15, 4, 5, 6.3, 8, 10, 12.5, 16, 20, 25, 31.5, 40, 50, 63, 80, 100];
 
-    const productGrid = document.getElementById('productGrid');
-    const catalogSearch = document.getElementById('catalogSearch');
-    const rfqCount = document.getElementById('rfqCount');
-    const rfqBackdrop = document.getElementById('rfqBackdrop');
-    const rfqBody = document.getElementById('rfqBody');
+    let activeCat = 'all';
+    const cart = new Map();
+
+    const catalogRows = document.getElementById('catalogRows');
+    const emptyCatalog = document.getElementById('emptyCatalog');
+    const searchInput = document.getElementById('searchInput');
+    const cartCount = document.getElementById('cartCount');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const cartBody = document.getElementById('cartBody');
     const toastEl = document.getElementById('toast');
 
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add('show');
-      setTimeout(() => toastEl.classList.remove('show'), 2800);
+      setTimeout(() => toastEl.classList.remove('show'), 2600);
     }
 
     function renderCatalog() {
-      const q = catalogSearch.value.trim().toLowerCase();
-      const filtered = PRODUCTS.filter(p => {
-        const matchCat = activeCat === 'all' || p.cat === activeCat;
-        const matchQ = !q || (p.name + ' ' + p.code + ' ' + p.grade + ' ' + p.size + ' ' + p.std).toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
+      const q = searchInput.value.trim().toLowerCase();
+      const rows = PRODUCTS.filter(p =>
+        (activeCat === 'all' || p.cat === activeCat) &&
+        (!q || (p.name + ' ' + p.code + ' ' + p.grade + ' ' + p.size + ' ' + p.std).toLowerCase().includes(q))
+      );
 
-      if (!filtered.length) {
-        productGrid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">محصولی با این عبارت پیدا نشد. فیلتر دسته‌بندی را روی «همه محصولات» قرار دهید یا عبارت کوتاه‌تری جستجو کنید.</div>';
-        return;
-      }
-
-      productGrid.innerHTML = filtered.map(p => `
-        <article class="prod-card">
-          <div>
-            <div class="prod-cat">${p.catLabel}</div>
-            <h3 class="prod-title">${p.name}</h3>
-            <div class="prod-code">کد فنی: <bdi>${p.code}</bdi></div>
-            <table class="spec-table" style="margin-top:12px;">
-              <tr><td>بازه سایز</td><td>${p.size}</td></tr>
-              <tr><td>گرید / کلاس</td><td><bdi>${p.grade}</bdi></td></tr>
-              <tr><td>ظرفیت بار (<bdi>WLL</bdi>)</td><td>${p.wll}</td></tr>
-              <tr><td>استاندارد مرجع</td><td><bdi>${p.std}</bdi></td></tr>
-            </table>
-          </div>
-          <div class="prod-foot">
-            <span class="mtc-badge">MTC + تست کشش</span>
-            <button type="button" class="btn btn-navy" style="padding:7px 12px; font-size:0.8rem;" data-add="${p.id}">افزودن به استعلام</button>
-          </div>
-        </article>
+      emptyCatalog.style.display = rows.length ? 'none' : 'block';
+      catalogRows.innerHTML = rows.map(p => `
+        <tr>
+          <td>
+            <span class="item-name">${p.name}</span>
+            <span class="item-sub">${p.catLabel} — <bdi>${p.code}</bdi></span>
+          </td>
+          <td>${p.size}</td>
+          <td><bdi>${p.grade}</bdi></td>
+          <td>${p.wll}</td>
+          <td><bdi>${p.std}</bdi></td>
+          <td><button type="button" class="btn-add" data-add="${p.id}">افزودن</button></td>
+        </tr>
       `).join('');
 
-      productGrid.querySelectorAll('[data-add]').forEach(btn => {
+      catalogRows.querySelectorAll('[data-add]').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.add;
-          rfqCart.set(id, (rfqCart.get(id) || 0) + 1);
-          updateRfqUI();
-          showToast('به سبد استعلام قیمت اضافه شد');
+          cart.set(id, (cart.get(id) || 0) + 1);
+          renderCart();
+          showToast('به سبد استعلام اضافه شد');
         });
       });
     }
 
-    function updateRfqUI() {
+    function renderCart() {
       let total = 0;
-      rfqCart.forEach(q => total += q);
-      rfqCount.textContent = total.toLocaleString('fa-IR');
+      cart.forEach(q => total += q);
+      cartCount.textContent = total.toLocaleString('fa-IR');
 
-      if (!rfqCart.size) {
-        rfqBody.innerHTML = '<div class="empty-state">سبد استعلام فعلاً خالی است.<br/>از کاتالوگ فنی، اقلام مورد نیاز را اضافه کنید.</div>';
+      if (!cart.size) {
+        cartBody.innerHTML = '<div style="padding:40px 12px; text-align:center; color:var(--muted); font-size:0.9rem;">سبد استعلام خالی است. از جدول کاتالوگ، کالاهای مورد نیاز را اضافه کنید.</div>';
         return;
       }
 
-      rfqBody.innerHTML = Array.from(rfqCart.entries()).map(([id, qty]) => {
+      cartBody.innerHTML = Array.from(cart.entries()).map(([id, qty]) => {
         const p = PRODUCTS.find(x => x.id === id);
         return `
-          <div class="rfq-item">
+          <div class="rfq-row">
             <div>
               <strong>${p.name}</strong>
-              <span>کد: <bdi>${p.code}</bdi> | <bdi>${p.std}</bdi></span>
+              <span><bdi>${p.code}</bdi> — <bdi>${p.std}</bdi></span>
             </div>
-            <div class="qty-ctrl">
+            <div class="qty">
               <button type="button" data-dec="${id}" aria-label="کاهش">-</button>
-              <span class="num" style="min-width:20px; text-align:center; font-weight:800;">${qty}</span>
+              <span style="min-width:20px; text-align:center; font-weight:800;">${qty.toLocaleString('fa-IR')}</span>
               <button type="button" data-inc="${id}" aria-label="افزایش">+</button>
             </div>
           </div>
         `;
       }).join('');
 
-      rfqBody.querySelectorAll('[data-inc]').forEach(b => b.addEventListener('click', () => {
-        rfqCart.set(b.dataset.inc, rfqCart.get(b.dataset.inc) + 1);
-        updateRfqUI();
+      cartBody.querySelectorAll('[data-inc]').forEach(b => b.addEventListener('click', () => {
+        cart.set(b.dataset.inc, cart.get(b.dataset.inc) + 1);
+        renderCart();
       }));
-      rfqBody.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', () => {
+      cartBody.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', () => {
         const id = b.dataset.dec;
-        const next = rfqCart.get(id) - 1;
-        if (next <= 0) rfqCart.delete(id); else rfqCart.set(id, next);
-        updateRfqUI();
+        const n = cart.get(id) - 1;
+        if (n <= 0) cart.delete(id); else cart.set(id, n);
+        renderCart();
       }));
     }
 
-    document.querySelectorAll('.cat-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        activeCat = tab.dataset.cat;
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat;
         renderCatalog();
       });
     });
 
-    catalogSearch.addEventListener('input', renderCatalog);
+    searchInput.addEventListener('input', renderCatalog);
 
-    document.getElementById('openRfqBtn').addEventListener('click', () => rfqBackdrop.classList.add('open'));
-    document.getElementById('closeRfqBtn').addEventListener('click', () => rfqBackdrop.classList.remove('open'));
-    rfqBackdrop.addEventListener('click', e => { if (e.target === rfqBackdrop) rfqBackdrop.classList.remove('open'); });
+    const openCart = () => cartBackdrop.classList.add('open');
+    const closeCart = () => cartBackdrop.classList.remove('open');
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('openCartFromCta').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', e => { if (e.target === cartBackdrop) closeCart(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
 
-    document.getElementById('submitRfqBtn').addEventListener('click', () => {
-      if (!rfqCart.size) { showToast('ابتدا حداقل یک کالا اضافه کنید'); return; }
+    document.getElementById('copyRfqBtn').addEventListener('click', () => {
+      if (!cart.size) { showToast('ابتدا حداقل یک کالا اضافه کنید'); return; }
       const company = document.getElementById('rfqCompany').value.trim() || 'ثبت نشده';
       const phone = document.getElementById('rfqPhone').value.trim() || 'ثبت نشده';
-      const lines = ['درخواست استعلام قیمت از بَستار (شرکت ایمن تجهیز بستار)', `شرکت: ${company}`, `تماس: ${phone}`, '---'];
-      rfqCart.forEach((qty, id) => {
+      const note = document.getElementById('rfqNote').value.trim();
+      const lines = ['درخواست استعلام قیمت — بَستار (شرکت ایمن تجهیز بستار)', `شرکت: ${company}`, `تماس: ${phone}`];
+      if (note) lines.push(`توضیحات: ${note}`);
+      lines.push('---');
+      cart.forEach((qty, id) => {
         const p = PRODUCTS.find(x => x.id === id);
-        lines.push(`• ${p.name} (${p.code}) — تعداد/ردیف: ${qty}`);
+        lines.push(`• ${p.name} (${p.code}) — تعداد: ${qty}`);
       });
       const text = lines.join('\n');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
       }
-      showToast('درخواست استعلام آماده و کپی شد');
-      rfqBackdrop.classList.remove('open');
+      showToast('متن استعلام کپی شد');
+      closeCart();
     });
 
-    document.getElementById('vendorBtn').addEventListener('click', () => {
-      rfqBackdrop.classList.add('open');
-      showToast('اطلاعات تماس را برای دریافت پکیج وندورلیست وارد کنید');
+    // Mobile Menu
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileToggle.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      mobileToggle.setAttribute('aria-expanded', String(open));
     });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+    }));
 
-    // MTC Verification Demo
+    // MTC Verification (demo)
     const mtcInput = document.getElementById('mtcInput');
-    const mtcResult = document.getElementById('mtcResult');
-    document.querySelectorAll('.chip-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        mtcInput.value = btn.dataset.code;
-        verifyMtc(btn.dataset.code);
-      });
-    });
+    const mtcOutput = document.getElementById('mtcOutput');
+    const mtcHeadText = document.getElementById('mtcHeadText');
+    const mtcCodeBadge = document.getElementById('mtcCodeBadge');
+    const mtcDetails = document.getElementById('mtcDetails');
 
-    function verifyMtc(code) {
-      const key = code.trim().toUpperCase();
-      const rec = MTC_DB[key];
-      mtcResult.classList.remove('valid', 'invalid');
-      mtcResult.classList.add('show');
+    function checkMtc(raw) {
+      const key = (raw || '').trim().toUpperCase();
+      const rec = MTC_SAMPLES[key];
       if (rec) {
-        mtcResult.classList.add('valid');
-        mtcResult.innerHTML = `
-          <strong>✓ گواهی معتبر و تأییدشده توسط واحد کنترل کیفیت بَستار</strong><br/>
-          کالا: ${rec.item}<br/>
-          ظرفیت مجاز (<bdi>WLL</bdi>): ${rec.wll} | بار تست‌شده: ${rec.testLoad}<br/>
-          تاریخ صدور: ${rec.date} | مدرک: ${rec.mill}
+        mtcOutput.className = 'mtc-record valid';
+        mtcHeadText.style.color = 'var(--ok)';
+        mtcHeadText.textContent = 'گواهی معتبر (نمونه آزمایشی)';
+        mtcCodeBadge.innerHTML = `<bdi>${key}</bdi>`;
+        mtcDetails.style.display = 'grid';
+        mtcDetails.innerHTML = `
+          <div><dt>شرح کالا</dt><dd>${rec.item}</dd></div>
+          <div><dt>استاندارد</dt><dd><bdi>${rec.std}</bdi></dd></div>
+          <div><dt>ظرفیت مجاز (<bdi>WLL</bdi>)</dt><dd>${rec.wll}</dd></div>
+          <div><dt>بار تست کشش</dt><dd>${rec.testLoad}</dd></div>
+          <div><dt>تاریخ صدور</dt><dd>${rec.date}</dd></div>
+          <div><dt>مستند همراه</dt><dd>${rec.mill}</dd></div>
         `;
       } else {
-        mtcResult.classList.add('invalid');
-        mtcResult.innerHTML = `شماره <strong><bdi>${key || 'واردنشده'}</bdi></strong> در نمونه آزمایشی یافت نشد. از یکی از دو کد نمونه بالا (<bdi>BST-1405-8841</bdi>) استفاده کنید.`;
+        mtcOutput.className = 'mtc-record invalid';
+        mtcHeadText.style.color = 'var(--err)';
+        mtcHeadText.textContent = 'کد در نمونه آزمایشی یافت نشد';
+        mtcCodeBadge.innerHTML = `<bdi>${key || 'خالی'}</bdi>`;
+        mtcDetails.style.display = 'none';
       }
     }
 
+    document.querySelectorAll('.sample-btn').forEach(b => b.addEventListener('click', () => {
+      mtcInput.value = b.dataset.sample;
+      checkMtc(b.dataset.sample);
+    }));
     document.getElementById('mtcForm').addEventListener('submit', e => {
       e.preventDefault();
-      verifyMtc(mtcInput.value);
+      checkMtc(mtcInput.value);
     });
 
-    // Live WLL & Sling-Angle Calculator
+    // Live Sling Calculator
     const calcLoad = document.getElementById('calcLoad');
     const calcLegs = document.getElementById('calcLegs');
     const calcAngle = document.getElementById('calcAngle');
-    const angleReadout = document.getElementById('angleReadout');
-    const legTensionTon = document.getElementById('legTensionTon');
-    const recommendedWll = document.getElementById('recommendedWll');
-    const calcAlert = document.getElementById('calcAlert');
-    const legLeft = document.getElementById('legLeft');
-    const legRight = document.getElementById('legRight');
-    const loadLabel = document.getElementById('loadLabel');
-    const angleTag = document.getElementById('angleTag');
-
-    const STANDARD_WLLS = [1, 1.5, 2, 3.15, 4, 5, 6.3, 8, 10, 12.5, 16, 20, 25, 31.5, 40, 50, 63, 80, 100];
+    const angleText = document.getElementById('angleText');
+    const outTension = document.getElementById('outTension');
+    const outWll = document.getElementById('outWll');
+    const calcStatus = document.getElementById('calcStatus');
+    const legL = document.getElementById('legL');
+    const legR = document.getElementById('legR');
+    const svgLoad = document.getElementById('svgLoad');
+    const svgAngle = document.getElementById('svgAngle');
 
     function updateCalc() {
       const load = Math.max(0.1, parseFloat(calcLoad.value) || 0);
       const legs = parseInt(calcLegs.value, 10);
-      const angleDeg = legs === 1 ? 90 : parseInt(calcAngle.value, 10);
-      const rad = angleDeg * Math.PI / 180;
-      const effLegs = legs === 1 ? 1 : (legs === 2 ? 2 : 3);
-      const tension = load / (effLegs * Math.sin(rad));
-      const rec = STANDARD_WLLS.find(w => w >= tension * 1.05) || Math.ceil(tension * 1.1);
+      const deg = legs === 1 ? 90 : parseInt(calcAngle.value, 10);
+      const rad = deg * Math.PI / 180;
+      const eff = legs === 1 ? 1 : (legs === 2 ? 2 : 3);
+      const tension = load / (eff * Math.sin(rad));
+      const rec = WLL_STEPS.find(w => w >= tension * 1.05) || Math.ceil(tension * 1.1);
 
-      angleReadout.textContent = legs === 1 ? '۹۰ درجه (عمودی)' : `${angleDeg.toLocaleString('fa-IR')} درجه`;
-      legTensionTon.textContent = `${tension.toFixed(2)} تن`;
-      recommendedWll.textContent = `${rec} تن`;
+      calcAngle.disabled = legs === 1;
+      angleText.textContent = legs === 1 ? '۹۰ درجه (عمودی)' : `${deg.toLocaleString('fa-IR')} درجه`;
+      outTension.textContent = `${tension.toFixed(2)} تن`;
+      outWll.textContent = `${rec} تن`;
+      svgLoad.textContent = `بار کل: ${load} تن`;
+      svgAngle.textContent = legs === 1 ? '1 شاخه' : `${deg}°`;
 
-      // Update live SVG diagram
-      loadLabel.textContent = `بار کل: ${load} تن`;
-      angleTag.textContent = legs === 1 ? '1 شاخه' : `${angleDeg}°`;
       if (legs === 1) {
-        legLeft.setAttribute('x2', '130');
-        legRight.setAttribute('x2', '130');
+        legL.setAttribute('x2', '130');
+        legR.setAttribute('x2', '130');
       } else {
-        const halfBase = Math.min(92, Math.max(22, 90 * Math.cos(rad) + 12));
-        legLeft.setAttribute('x2', (130 - halfBase).toFixed(1));
-        legRight.setAttribute('x2', (130 + halfBase).toFixed(1));
+        const half = Math.min(92, Math.max(22, 90 * Math.cos(rad) + 12));
+        legL.setAttribute('x2', (130 - half).toFixed(1));
+        legR.setAttribute('x2', (130 + half).toFixed(1));
       }
 
-      if (angleDeg < 45 && legs > 1) {
-        calcAlert.className = 'calc-alert warn';
-        calcAlert.textContent = `هشدار ایمنی: زاویه ${angleDeg} درجه تنش هر شاخه را به‌شدت افزایش می‌دهد. توصیه می‌شود اسلینگ بلندتر انتخاب کنید تا زاویه حداقل ۶۰ درجه باشد.`;
-      } else if (angleDeg < 60 && legs > 1) {
-        calcAlert.className = 'calc-alert warn';
-        calcAlert.textContent = `قابل استفاده با احتیاط: در زاویه ${angleDeg} درجه نیروی کششی افزایش می‌یابد. ظرفیت واقعی اسلینگ را با جدول استاندارد کنترل کنید.`;
+      if (legs > 1 && deg < 45) {
+        calcStatus.className = 'calc-status warn';
+        calcStatus.textContent = `هشدار: زاویه ${deg} درجه تنش هر شاخه را زیاد می‌کند. از اسلینگ بلندتر استفاده کنید.`;
+      } else if (legs > 1 && deg < 60) {
+        calcStatus.className = 'calc-status warn';
+        calcStatus.textContent = `احتیاط: در زاویه ${deg} درجه نیروی کششی افزایش می‌یابد. ظرفیت واقعی کالا را بررسی کنید.`;
       } else {
-        calcAlert.className = 'calc-alert safe';
-        calcAlert.textContent = `وضعیت ایمن: زاویه ${angleDeg} درجه تعادل مناسبی بین ظرفیت باربرداری و پایداری بار ایجاد می‌کند.`;
+        calcStatus.className = 'calc-status';
+        calcStatus.textContent = `زاویه ${deg} درجه تعادل مناسبی میان ظرفیت باربرداری و پایداری بار دارد.`;
       }
     }
 
@@ -1527,9 +1731,8 @@
     calcLegs.addEventListener('change', updateCalc);
     calcAngle.addEventListener('input', updateCalc);
 
-    // Init
     renderCatalog();
-    updateRfqUI();
+    renderCart();
     updateCalc();
   </script>
 </body>
